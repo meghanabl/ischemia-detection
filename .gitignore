@@ -1,0 +1,10 @@
+﻿__pycache__/
+.vscode/
+*.pyc
+.venv/
+venv/
+env/
+.env
+
+ecg_dataset.csv
+ecg_dataset_72k_balanced.csv

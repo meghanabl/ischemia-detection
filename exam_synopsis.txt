@@ -1,0 +1,28 @@
+# CardioVision: Clinical ECG Diagnostic System
+
+## Project Objective
+* **Goal**: To provide a real-time, clinical-grade diagnostic system for analyzing electrocardiogram (ECG) data.
+* **Core Function**: Delivers high-precision classification of cardiac conditions (such as ischemia) by integrating hardware sensors with a Dual-Engine Artificial Intelligence architecture.
+
+## 1. Hardware & Data Acquisition
+* **Microcontroller Integration**: Interfaces with an ESP32 microcontroller to acquire live analog ECG readings from the patient.
+* **Continuous Streaming**: Python scripts actively read the incoming data through a USB serial connection.
+* **State Management**: The real-time signal data and connection status are synchronized via local JSON and text files, ensuring the frontend dashboard never crashes during data drops.
+
+## 2. Signal Processing Pipeline
+* **Adaptive Wavelet Denoising**: Uses the Discrete Wavelet Transform (DWT) with the 'sym8' wavelet to clean the noisy clinical signal.
+* **High-Frequency Noise Removal**: Applies an adaptive, knee-point soft thresholding technique to detail coefficients to suppress muscle artifacts and powerline noise.
+* **Baseline Preservation**: Explicitly preserves the lowest frequency approximation coefficient to maintain the true "baseline wander" and the core morphological shape of the heartbeat.
+* **Feature Extraction**: Utilizes the NeuroKit2 library to delineate the ECG waves and extract critical clinical metrics like QRS duration, ST-segment deviation, and T-wave amplitude.
+
+## 3. Dual-Engine AI Architecture
+* **Deep Learning Engine**: Employs a Bidirectional LSTM (Long Short-Term Memory) neural network. This engine analyzes the raw, temporal sequential ECG signal to capture complex time-series dependencies.
+* **Machine Learning Engine**: Utilizes traditional, highly interpretable classifiers (Random Forest and XGBoost). These models are trained strictly on the tabular morphological features extracted during the signal processing phase.
+* **Soft-Voting Consensus**: Unifies the predictions from both engines. If the models agree, a high-confidence diagnosis is presented.
+* **Discrepancy Alerts**: If the two AI engines disagree, the system triggers a safety alert, highlighting the discrepancy for manual review by a clinician.
+
+## 4. Data Infrastructure & Clinical UI
+* **Massive Dataset**: The AI models were trained on a highly robust, fully balanced dataset of 72,000 ECG records to ensure generalization across various patient profiles.
+* **Data Augmentation**: Generative Adversarial Networks (GANs) were used to synthesize additional data, balancing out underrepresented disease classes.
+* **Streamlit Dashboard**: A premium, dark-mode user interface designed for clinical environments to display live, denoised ECG traces.
+* **AI Explainability (SHAP)**: Integrates SHAP (SHapley Additive exPlanations) to visually explain the AI's decisions, allowing doctors to understand exactly which clinical features drove the final classification.
